@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GK Educational Loan Site</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Poppins', sans-serif;
+    }
+
+    body {
+      background: linear-gradient(135deg, #0077b6, #00b4d8);
+      color: #fff;
+      overflow-x: hidden;
+    }
+
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 20px 60px;
+      background: rgba(255, 255, 255, 0.1);
+      backdrop-filter: blur(10px);
+      position: sticky;
+      top: 0;
+    }
+
+    header h1 {
+      font-size: 1.8rem;
+      font-weight: 600;
+    }
+
+    nav a {
+      margin-left: 20px;
+      text-decoration: none;
+      color: #fff;
+      font-weight: 400;
+      transition: 0.3s;
+    }
+
+    nav a:hover {
+      color: #caf0f8;
+    }
+
+    .hero {
+      height: 80vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      padding: 0 20px;
+    }
+
+    .hero h2 {
+      font-size: 2.5rem;
+      margin-bottom: 20px;
+    }
+
+    .hero p {
+      max-width: 600px;
+      font-size: 1.1rem;
+      margin-bottom: 30px;
+    }
+
+    .hero button {
+      background-color: #fff;
+      color: #0077b6;
+      padding: 12px 30px;
+      border: none;
+      border-radius: 30px;
+      font-size: 1rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+
+    .hero button:hover {
+      background-color: #90e0ef;
+      color: #023e8a;
+    }
+
+    .info-section {
+      background-color: #fff;
+      color: #333;
+      text-align: center;
+      padding: 60px 20px;
+    }
+
+    .info-section h3 {
+      font-size: 2rem;
+      margin-bottom: 20px;
+    }
+
+    .info-section p {
+      max-width: 800px;
+      margin: 0 auto;
+      font-size: 1.1rem;
+      line-height: 1.6;
+    }
+
+    footer {
+      background-color: #023e8a;
+      text-align: center;
+      padding: 20px;
+      color: #caf0f8;
+    }
+
+    /* Popup Form */
+    .popup {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0, 0, 0, 0.6);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      visibility: hidden;
+      opacity: 0;
+      transition: 0.3s ease;
+    }
+
+    .popup.active {
+      visibility: visible;
+      opacity: 1;
+    }
+
+    .popup-content {
+      background: #fff;
+      color: #333;
+      padding: 40px;
+      border-radius: 15px;
+      width: 90%;
+      max-width: 400px;
+      box-shadow: 0 0 20px rgba(0, 0, 0, 0.2);
+      text-align: center;
+      position: relative;
+      animation: slideDown 0.4s ease;
+    }
+
+    @keyframes slideDown {
+      from { transform: translateY(-30px); opacity: 0; }
+      to { transform: translateY(0); opacity: 1; }
+    }
+
+    .popup-content h3 {
+      margin-bottom: 20px;
+      font-size: 1.5rem;
+      color: #0077b6;
+    }
+
+    .popup-content input, 
+    .popup-content select {
+      width: 100%;
+      padding: 10px 15px;
+      margin: 10px 0;
+      border-radius: 8px;
+      border: 1px solid #ccc;
+      font-size: 1rem;
+    }
+
+    .popup-content button {
+      background-color: #0077b6;
+      color: #fff;
+      border: none;
+      padding: 10px 20px;
+      border-radius: 25px;
+      font-size: 1rem;
+      cursor: pointer;
+      margin-top: 15px;
+      transition: 0.3s;
+    }
+
+    .popup-content button:hover {
+      background-color: #023e8a;
+    }
+
+    .close-btn {
+      position: absolute;
+      top: 10px;
+      right: 15px;
+      font-size: 1.2rem;
+      cursor: pointer;
+      color: #777;
+    }
+
+    .close-btn:hover {
+      color: #000;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>GK Educational Loan</h1>
+    <nav>
+      <a href="#">Home</a>
+      <a href="#">About</a>
+      <a href="#">Loans</a>
+      <a href="#">Contact</a>
+    </nav>
+  </header>
+
+  <section class="hero">
+    <h2>Empowering Students Through Easy Educational Loans</h2>
+    <p>GK Educational Loan helps students achieve their academic dreams by providing low-interest, flexible educational loan options. Join thousands of students who have secured their future with us.</p>
+    <button id="openForm">Apply Now</button>
+  </section>
+
+  <section class="info-section">
+    <h3>Why Choose GK Educational Loan?</h3>
+    <p>
+      We understand the importance of education and aim to make it accessible for everyone.
+      With minimal documentation, fast processing, and transparent policies, we ensure your journey toward success is smooth and worry-free.
+      Whether you’re studying in India or abroad, GK Educational Loan is your trusted partner in education financing.
+    </p>
+  </section>
+
+  <footer>
+    © 2025 GK Educational Loan | All Rights Reserved
+  </footer>
+
+  <!-- Popup Form -->
+  <div class="popup" id="popupForm">
+    <div class="popup-content">
+      <span class="close-btn" id="closeForm">&times;</span>
+      <h3>Student Loan Application</h3>
+      <input type="text" id="name" placeholder="Full Name" required>
+      <input type="tel" id="phone" placeholder="Phone Number" required>
+      <select id="country">
+        <option value="">Select Country</option>
+        <option>India</option>
+        <option>USA</option>
+        <option>UK</option>
+        <option>Australia</option>
+        <option>Canada</option>
+      </select>
+      <input type="text" id="university" placeholder="University Name" required>
+      <button id="submitForm">Submit</button>
+    </div>
+  </div>
+
+  <script>
+    const openForm = document.getElementById('openForm');
+    const closeForm = document.getElementById('closeForm');
+    const popupForm = document.getElementById('popupForm');
+    const submitForm = document.getElementById('submitForm');
+
+    openForm.addEventListener('click', () => {
+      popupForm.classList.add('active');
+    });
+
+    closeForm.addEventListener('click', () => {
+      popupForm.classList.remove('active');
+    });
+
+    submitForm.addEventListener('click', () => {
+      const name = document.getElementById('name').value;
+      const phone = document.getElementById('phone').value;
+      const country = document.getElementById('country').value;
+      const university = document.getElementById('university').value;
+
+      if (name && phone && country && university) {
+        Swal.fire({
+          title: "Application Submitted!",
+          text: "Thank you for applying, " + name + ". We’ll contact you soon.",
+          icon: "success",
+          confirmButtonColor: "#0077b6"
+        });
+        popupForm.classList.remove('active');
+      } else {
+        Swal.fire({
+          title: "Incomplete Form",
+          text: "Please fill in all details before submitting.",
+          icon: "warning",
+          confirmButtonColor: "#0077b6"
+        });
+      }
+    });
+  </script>
+
+</body>
+</html>
